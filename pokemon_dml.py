@@ -7256,121 +7256,126 @@ def runDML():
                 )
 
     if 'Pokemon Probabilities':
-        pokemon_weights = {
-            # Dragon
-            'Dragonite': 2.25, 'Kingdra': 2.35, 'Flygon': 2.35, 'Salamence': 2.15, 'Latias': 0.6, 'Latios': 0.6,
-            'Rayquaza': 0.25,
-            'Dialga': 0.25, 'Palkia': 0.25, 'Giratina': 0.25, 'Arceus-Dragon': 0.016,
+        if 'Pokemon Probabilities':
+            pokemon_weights = {
+                # Dragon
+                'Dragonite': 2.2, 'Kingdra': 2.15, 'Flygon': 2.15, 'Salamence': 2.15, 'Latias': 0.7, 'Latios': 0.7,
+                'Rayquaza': 0.4,
+                'Dialga': 0.4, 'Palkia': 0.4, 'Giratina': 0.4, 'Arceus-Dragon': 0.02,
 
-            # Ice
-            'Dewgong': 1.5, 'Cloyster': 2.0, 'Jynx': 1.2, 'Lapras': 2.0, 'Articuno': 2.0, 'Delibird': 0.1,
-            'Glalie': 2.0,
-            'Walrein': 2.0, 'Regice': 2.0, 'Abomasnow': 3.0, 'Weavile': 2.0, 'Glaceon': 2.0, 'Mamoswine': 2.0,
-            'Froslass': 2.0,
-            'Arceus-Ice': 0.015,
+                # Ice
+                'Dewgong': 1.5, 'Cloyster': 2.0, 'Jynx': 1.2, 'Lapras': 2.0, 'Articuno': 2.0, 'Delibird': 0.1,
+                'Glalie': 2.0,
+                'Walrein': 2.0, 'Regice': 1.8, 'Abomasnow': 2.5, 'Weavile': 2.0, 'Glaceon': 2.0, 'Mamoswine': 2.0,
+                'Froslass': 1.85,
+                'Arceus-Ice': 0.02,
 
-            # Fighting
-            'Primeape': 1.0, 'Poliwrath': 2.0, 'Machamp': 2.0, 'Hitmonlee': 1.6, 'Hitmonchan': 1.6, 'Heracross': 2.0,
-            'Hitmontop': 2.0, 'Blaziken': 2.0, 'Breloom': 2.0, 'Hariyama': 2.0, 'Medicham': 2.0, 'Infernape': 2.0,
-            'Lucario': 2.0, 'Toxicroak': 2.0, 'Gallade': 2.0, 'Arceus-Fighting': 0.015,
+                # Fighting
+                'Primeape': 1.0, 'Poliwrath': 2.0, 'Machamp': 2.0, 'Hitmonlee': 1.6, 'Hitmonchan': 1.6,
+                'Heracross': 2.0,
+                'Hitmontop': 2.0, 'Blaziken': 2.0, 'Breloom': 2.0, 'Hariyama': 2.0, 'Medicham': 2.0, 'Infernape': 2.0,
+                'Lucario': 2.0, 'Toxicroak': 2.0, 'Gallade': 2.0, 'Arceus-Fighting': 0.02,
 
-            # Dark
-            'Umbreon': 2.0, 'Houndoom': 2.0, 'Tyranitar': 2.2, 'Mightyena': 1.1, 'Shiftry': 2.0, 'Sableye': 1.0,
-            'Sharpedo': 2.0, 'Cacturne': 1.2, 'Crawdaunt': 2.0, 'Absol': 2.0, 'Honchkrow': 2.0, 'Skuntank': 2.0,
-            'Spiritomb': 2.0, 'Drapion': 2.0, 'Darkrai': 0.2, 'Arceus-Dark': 0.015,
+                # Dark
+                'Umbreon': 2.0, 'Houndoom': 2.0, 'Tyranitar': 2.2, 'Mightyena': 1.1, 'Shiftry': 2.0, 'Sableye': 1.0,
+                'Sharpedo': 2.0, 'Cacturne': 1.2, 'Crawdaunt': 2.0, 'Absol': 2.0, 'Honchkrow': 2.0, 'Skuntank': 2.0,
+                'Spiritomb': 1.85, 'Drapion': 2.0, 'Darkrai': 0.4, 'Arceus-Dark': 0.02,
 
-            # Fire
-            'Charizard': 2.0, 'Ninetales': 2.0, 'Arcanine': 2.0, 'Rapidash': 2.0, 'Flareon': 2.0, 'Moltres': 2.0,
-            'Typhlosion': 2.0, 'Magcargo': 0.5, 'Entei': 1.5, 'Ho-oh': 0.2, 'Camerupt': 1.5, 'Torkoal': 0.5,
-            'Magmortar': 2.0,
-            'Heatran': 1.6, 'Arceus-Fire': 0.015,
+                # Fire
+                'Charizard': 2.0, 'Ninetales': 2.0, 'Arcanine': 2.0, 'Rapidash': 2.0, 'Flareon': 2.0, 'Moltres': 2.0,
+                'Typhlosion': 2.0, 'Magcargo': 0.5, 'Entei': 1.5, 'Ho-oh': 0.4, 'Camerupt': 1.5, 'Torkoal': 0.5,
+                'Magmortar': 2.0,
+                'Heatran': 1.6, 'Arceus-Fire': 0.02,
 
-            # Ghost
-            'Gengar': 2.05, 'Shedinja': 1.85, 'Banette': 1.1, 'Drifblim': 1.55, 'Mismagius': 1.05, 'Dusknoir': 2.05,
-            'Rotom': 0.25,
-            'Rotom-Fan': 0.6, 'Rotom-Frost': 0.6, 'Rotom-Heat': 0.6, 'Rotom-Mow': 0.6, 'Rotom-Wash': 0.6,
-            'Arceus-Ghost': 0.0155,
+                # Ghost
+                'Gengar': 2.05, 'Shedinja': 1.85, 'Banette': 1.1, 'Drifblim': 1.55, 'Mismagius': 1.05, 'Dusknoir': 2.0,
+                'Rotom': 0.25,
+                'Rotom-Fan': 0.5, 'Rotom-Frost': 0.5, 'Rotom-Heat': 0.5, 'Rotom-Mow': 0.5, 'Rotom-Wash': 0.5,
+                'Arceus-Ghost': 0.02,
 
-            # Steel
-            'Forretress': 2.0, 'Steelix': 2.0, 'Scizor': 2.0, 'Skarmory': 2.0, 'Mawile': 1.0, 'Aggron': 2.0,
-            'Metagross': 2.0,
-            'Registeel': 1.0, 'Jirachi': 0.5, 'Empoleon': 2.0, 'Bastiodon': 1.0,
-            'Wormadam-Trash': 0.2,
-            'Bronzong': 2.0, 'Magnezone': 2.0, 'Probopass': 1.2, 'Arceus-Steel': 0.015,
+                # Steel
+                'Forretress': 1.85, 'Steelix': 2.0, 'Scizor': 2.0, 'Skarmory': 2.0, 'Mawile': 1.0, 'Aggron': 2.0,
+                'Metagross': 2.0,
+                'Registeel': 1.2, 'Jirachi': 0.5, 'Empoleon': 2.0, 'Bastiodon': 1.0,
+                'Wormadam-Trash': 0.2,
+                'Bronzong': 2.0, 'Magnezone': 2.0, 'Probopass': 1.2, 'Arceus-Steel': 0.02,
 
-            # Electric
-            'Pikachu': 1.0, 'Raichu': 2.0, 'Electrode': 2.0, 'Jolteon': 2.0, 'Zapdos': 2.0, 'Lanturn': 1.5, 'Ampharos': 2.0,
-            'Raikou': 1.5,
-            'Manectric': 2.0,
-            'Plusle': 0.25, 'Minun': 0.25,
-            'Luxray': 2.0, 'Pachirisu': 1.0, 'Electivire': 2.0, 'Arceus-Electric': 0.015,
+                # Electric
+                'Pikachu': 1.0, 'Raichu': 2.0, 'Electrode': 2.0, 'Jolteon': 2.0, 'Zapdos': 2.0, 'Lanturn': 1.5,
+                'Ampharos': 2.0,
+                'Raikou': 1.5,
+                'Manectric': 2.0,
+                'Plusle': 0.25, 'Minun': 0.25,
+                'Luxray': 2.0, 'Pachirisu': 1.0, 'Electivire': 2.0, 'Arceus-Electric': 0.02,
 
-            # Rock
-            'Golem': 2.0, 'Omastar': 2.0, 'Kabutops': 2.0, 'Aerodactyl': 2.0, 'Sudowoodo': 1.0, 'Shuckle': 1.0,
-            'Corsola': 0.1,
-            'Lunatone': 0.3, 'Solrock': 0.3,  # Paired set -> 1.0 each
-            'Cradily': 2.0, 'Armaldo': 2.0, 'Relicanth': 2.0, 'Regirock': 2.0, 'Rampardos': 2.0, 'Rhyperior': 2.0,
-            'Arceus-Rock': 0.015,
+                # Rock
+                'Golem': 2.0, 'Omastar': 2.0, 'Kabutops': 2.0, 'Aerodactyl': 2.0, 'Sudowoodo': 1.0, 'Shuckle': 1.0,
+                'Corsola': 0.2,
+                'Lunatone': 0.3, 'Solrock': 0.3,  # Paired set -> 1.0 each
+                'Cradily': 2.0, 'Armaldo': 2.0, 'Relicanth': 2.0, 'Regirock': 1.8, 'Rampardos': 1.85, 'Rhyperior': 2.0,
+                'Arceus-Rock': 0.02,
 
-            # Poison
-            'Venusaur': 2.0, 'Beedrill': 1.0, 'Arbok': 1.1, 'Nidoqueen': 2.0, 'Nidoking': 2.0, 'Vileplume': 2.0,
-            'Venomoth': 1.0, 'Victreebel': 2.0, 'Tentacruel': 2.0, 'Muk': 2.0, 'Weezing': 2.0, 'Ariados': 0.6,
-            'Crobat': 2.0,
-            'Dustox': 0.5, 'Swalot': 1.0, 'Seviper': 1.5, 'Roserade': 2.0, 'Arceus-Poison': 0.015,
+                # Poison
+                'Venusaur': 2.0, 'Beedrill': 1.0, 'Arbok': 1.1, 'Nidoqueen': 2.0, 'Nidoking': 2.0, 'Vileplume': 2.0,
+                'Venomoth': 1.0, 'Victreebel': 2.0, 'Tentacruel': 2.0, 'Muk': 2.0, 'Weezing': 2.0, 'Ariados': 0.6,
+                'Crobat': 2.0,
+                'Dustox': 0.5, 'Swalot': 1.0, 'Seviper': 1.5, 'Roserade': 2.0, 'Arceus-Poison': 0.02,
 
-            # Ground
-            'Sandslash': 2.0, 'Dugtrio': 1.5, 'Marowak': 2.0, 'Quagsire': 2.0, 'Donphan': 2.0, 'Swampert': 2.0,
-            'Whiscash': 1.5,
-            'Claydol': 2.0, 'Groudon': 0.2, 'Torterra': 2.0,
-            'Wormadam-Sandy': 0.2,
-            'Gastrodon': 1.0, 'Gastrodon-East': 1.0,  # Set value 2 -> 1 each
-            'Garchomp': 2.25, 'Hippowdon': 2.2, 'Gliscor': 2.0, 'Arceus-Ground': 0.015,
+                # Ground
+                'Sandslash': 2.0, 'Dugtrio': 1.5, 'Marowak': 2.0, 'Quagsire': 2.0, 'Donphan': 2.0, 'Swampert': 2.0,
+                'Whiscash': 1.5,
+                'Claydol': 2.0, 'Groudon': 0.4, 'Torterra': 2.0,
+                'Wormadam-Sandy': 0.2,
+                'Gastrodon': 1.0, 'Gastrodon-East': 1.0,  # Set value 2 -> 1 each
+                'Garchomp': 2.1, 'Hippowdon': 2.2, 'Gliscor': 2.0, 'Arceus-Ground': 0.02,
 
-            # Bug
-            'Butterfree': 1.0, 'Parasect': 0.5, 'Pinsir': 2.0, 'Ledian': 0.1, 'Beautifly': 1.0, 'Masquerain': 1.0,
-            'Ninjask': 2.0, 'Volbeat': 0.5, 'Illumise': 0.5, 'Kricketune': 0.5,
-            'Wormadam': 0.2,
-            'Mothim': 0.4, 'Vespiquen': 2.0, 'Yanmega': 2.0, 'Arceus-Bug': 0.02,
+                # Bug
+                'Butterfree': 1.0, 'Parasect': 0.5, 'Pinsir': 2.0, 'Ledian': 0.1, 'Beautifly': 1.0, 'Masquerain': 1.0,
+                'Ninjask': 2.0, 'Volbeat': 0.5, 'Illumise': 0.5, 'Kricketune': 0.5,
+                'Wormadam': 0.2,
+                'Mothim': 0.4, 'Vespiquen': 2.0, 'Yanmega': 2.0, 'Arceus-Bug': 0.025,
 
-            # Grass
-            'Exeggutor': 2.0, 'Meganium': 2.0, 'Bellossom': 0.8, 'Jumpluff': 1.0, 'Sunflora': 0.1, 'Celebi': 0.5,
-            'Sceptile': 2.0, 'Ludicolo': 2.0, 'Tropius': 0.7, 'Cherrim': 2.0, 'Carnivine': 0.8, 'Tangrowth': 2.0,
-            'Leafeon': 2.0, 'Shaymin': 1.5, 'Arceus-Grass': 0.015,
+                # Grass
+                'Exeggutor': 2.0, 'Meganium': 2.0, 'Bellossom': 0.8, 'Jumpluff': 1.0, 'Sunflora': 0.1, 'Celebi': 0.5,
+                'Sceptile': 2.0, 'Ludicolo': 2.0, 'Tropius': 0.7, 'Cherrim': 2.0, 'Carnivine': 0.8, 'Tangrowth': 2.0,
+                'Leafeon': 2.0, 'Shaymin': 1.5, 'Arceus-Grass': 0.02,
 
-            # Psychic
-            'Alakazam': 2.0, 'Slowbro': 2.0, 'Hypno': 1.2, 'Starmie': 2.0, 'Mr. Mime': 2.0, 'Mewtwo': 0.2, 'Mew': 0.5,
-            'Xatu': 1.0, 'Espeon': 2.0, 'Slowking': 2.0, 'Unown': 0.1, 'Wobbuffet': 1.5, 'Girafarig': 1.0, 'Lugia': 0.2,
-            'Gardevoir': 2.0, 'Grumpig': 1.0, 'Chimecho': 0.5,
-            'Deoxys': 0.1, 'Deoxys-Attack': 0.2, 'Deoxys-Defense': 0.2, 'Deoxys-Speed': 0.2,
-            'Uxie': 0.7, 'Mesprit': 0.7, 'Azelf': 0.7,
-            'Cresselia': 2.0, 'Arceus-Psychic': 0.015,
+                # Psychic
+                'Alakazam': 2.0, 'Slowbro': 2.0, 'Hypno': 1.2, 'Starmie': 2.0, 'Mr. Mime': 2.0, 'Mewtwo': 0.4,
+                'Mew': 0.5,
+                'Xatu': 1.0, 'Espeon': 2.0, 'Slowking': 2.0, 'Unown': 0.1, 'Wobbuffet': 1.5, 'Girafarig': 1.0,
+                'Lugia': 0.4,
+                'Gardevoir': 2.0, 'Grumpig': 1.0, 'Chimecho': 0.5,
+                'Deoxys': 0.11, 'Deoxys-Attack': 0.22, 'Deoxys-Defense': 0.22, 'Deoxys-Speed': 0.22,
+                'Uxie': 0.7, 'Mesprit': 0.7, 'Azelf': 0.7,
+                'Cresselia': 2.0, 'Arceus-Psychic': 0.02,
 
-            # Flying
-            'Pidgeot': 1.3, 'Fearow': 1.3, 'Farfetch\'d': 0.5, 'Dodrio': 2.0, 'Gyarados': 2.0, 'Noctowl': 1.0,
-            'Mantine': 1.5,
-            'Swellow': 2.0, 'Pelipper': 1.0, 'Altaria': 2.22, 'Staraptor': 2.0, 'Chatot': 0.5, 'Togekiss': 2.0,
-            'Arceus-Flying': 0.015,
+                # Flying
+                'Pidgeot': 1.3, 'Fearow': 1.3, 'Farfetch\'d': 0.5, 'Dodrio': 1.9, 'Gyarados': 2.1, 'Noctowl': 1.0,
+                'Mantine': 1.5,
+                'Swellow': 2.0, 'Pelipper': 1.0, 'Altaria': 2.1, 'Staraptor': 2.0, 'Chatot': 0.5, 'Togekiss': 2.0,
+                'Arceus-Flying': 0.02,
 
-            # Normal
-            'Raticate': 0.8, 'Clefable': 2.1, 'Wigglytuff': 1.0, 'Persian': 2.0, 'Kangaskhan': 2.1, 'Ditto': 1.2,
-            'Tauros': 2.1,
-            'Snorlax': 2.1, 'Furret': 1.0, 'Dunsparce': 1.1, 'Granbull': 1.2, 'Ursaring': 2.1, 'Porygon2': 2.0,
-            'Stantler': 1.0,
-            'Smeargle': 2.0, 'Miltank': 2.0, 'Blissey': 2.1, 'Linoone': 1.0, 'Slaking': 1.5, 'Exploud': 2.0,
-            'Delcatty': 0.5,
-            'Spinda': 0.6, 'Zangoose': 2.1, 'Castform': 1.2,
-            'Kecleon': 1.1, 'Bibarel': 1.1, 'Ambipom': 2.0, 'Lopunny': 2.1,
-            'Purugly': 1.0,
-            'Lickilicky': 2.0, 'Porygon-Z': 2.1, 'Regigigas': 2.0, 'Arceus': 0.016,
+                # Normal
+                'Raticate': 1.0, 'Clefable': 2.2, 'Wigglytuff': 1.1, 'Persian': 2.0, 'Kangaskhan': 2.0, 'Ditto': 1.2,
+                'Tauros': 2.0,
+                'Snorlax': 2.1, 'Furret': 1.0, 'Dunsparce': 1.1, 'Granbull': 1.2, 'Ursaring': 2.0, 'Porygon2': 2.0,
+                'Stantler': 1.1,
+                'Smeargle': 2.0, 'Miltank': 1.9, 'Blissey': 2.0, 'Linoone': 1.0, 'Slaking': 1.5, 'Exploud': 1.9,
+                'Delcatty': 0.7,
+                'Spinda': 0.6, 'Zangoose': 2.1, 'Castform': 1.2,
+                'Kecleon': 1.1, 'Bibarel': 1.1, 'Ambipom': 2.0, 'Lopunny': 2.0,
+                'Purugly': 1.0,
+                'Lickilicky': 2.0, 'Porygon-Z': 2.1, 'Regigigas': 2.0, 'Arceus': 0.02,
 
-            # Water
-            'Blastoise': 2.0, 'Golduck': 1.0, 'Kingler': 2.0, 'Seaking': 1.0, 'Vaporeon': 2.0, 'Feraligatr': 2.0,
-            'Azumarill': 2.0, 'Politoed': 1.2, 'Qwilfish': 1.1, 'Octillery': 1.3, 'Suicune': 1.5, 'Wailord': 2.0,
-            'Milotic': 2.0,
-            'Huntail': 0.8, 'Gorebyss': 0.8,
-            'Luvdisc': 0.1, 'Kyogre': 0.25, 'Floatzel': 2.0, 'Lumineon': 1.0, 'Phione': 1.0, 'Manaphy': 0.5,
-            'Arceus-Water': 0.015,
-        }
+                # Water
+                'Blastoise': 2.0, 'Golduck': 1.0, 'Kingler': 2.0, 'Seaking': 1.0, 'Vaporeon': 2.0, 'Feraligatr': 2.0,
+                'Azumarill': 2.0, 'Politoed': 1.2, 'Qwilfish': 1.1, 'Octillery': 1.3, 'Suicune': 1.5, 'Wailord': 2.0,
+                'Milotic': 2.0,
+                'Huntail': 0.8, 'Gorebyss': 0.8,
+                'Luvdisc': 0.15, 'Kyogre': 0.45, 'Floatzel': 2.0, 'Lumineon': 1.0, 'Phione': 1.3, 'Manaphy': 0.8,
+                'Arceus-Water': 0.02,
+            }
         pokemon_to_types_map = {
             'Pikachu': ['Electric'], 'Castform': ['Normal'],
             'Quagsire': ['Water', 'Ground'], 'Tangrowth': ['Grass'], 'Wailord': ['Water'],
@@ -7476,13 +7481,13 @@ def runDML():
         type_names = ['Dragon', 'Ice', 'Fighting', 'Dark', 'Fire', 'Ghost', 'Steel', 'Electric', 'Rock', 'Poison',
                       'Ground',
                       'Bug', 'Grass', 'Psychic', 'Flying', 'Normal', 'Water']
-        smoothing = 1.5
+        smoothing = 1.0
 
         raw_type_totals = {name: 0.0 for name in type_names}
         for pokemon, weight in pokemon_weights.items():
             num_types = len(pokemon_to_types_map[pokemon])
             for p_type in pokemon_to_types_map[pokemon]:
-                raw_type_totals[p_type] += 1 / num_types
+                raw_type_totals[p_type] += weight / num_types
 
 
 
