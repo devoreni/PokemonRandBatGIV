@@ -341,7 +341,7 @@ class PokemonSet(persistent.Persistent):
 
     def chooseItem(self, indiv, root=None, debug = False) -> str:
         if not os.path.exists(config.PICKLE_MODEL_FILE) or not root:
-            return 'Big Nugget'
+            return 'Sitrus Berry'
         packed = open(config.PICKLE_MODEL_FILE, 'rb')
         unpacked = pickle.load(packed)
         packed.close()

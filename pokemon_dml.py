@@ -6021,7 +6021,7 @@ def runDML():
                 )
             if 'Wigglytuff':
                 root.pokesets['Wigglytuff'] = pokemon_ddl.PokemonSet(
-                    name='Wigglytuff', species='Wigglytuff', abilities=('Cute Charm', 'Competitive'),
+                    name='Wigglytuff', species='Wigglytuff', abilities=('Cute Charm',),
                     pkTypes=('Normal',),
                     sets=(
                         pokemon_ddl.MoveSet(
@@ -8131,7 +8131,7 @@ def runDML():
         root.moves['Will-O-Wisp'] = pokemon_ddl.Move('Will-O-Wisp', 0, 0.75, 'Stat', 'Fire', 15)
 
     if 'items':
-        root.items['items'] = ['Big Root', 'Binding Band', 'Bright Powder', 'Choice Band', 'Choice Scarf', 'Choice Specs',
+        root.items['items'] = ['Big Root', 'Bright Powder', 'Choice Band', 'Choice Scarf', 'Choice Specs',
                                'Damp Rock', 'Expert Belt', 'Flame Orb', 'Focus Band', 'Focus Sash', 'Grip Claw',
                                'Heat Rock', 'Icy Rock', 'Iron Ball', 'Lagging Tail',
                                'Life Orb', 'Light Clay', 'Metronome', 'Muscle Band', 'Power Herb', 'Quick Claw', 'Razor Claw',
@@ -8139,9 +8139,9 @@ def runDML():
                                'Wide Lens', 'Wise Glasses', 'Zoom Lens', 'Draco Plate', 'Dread Plate', 'Earth Plate', 'Fist Plate',
                                'Flame Plate', 'Icicle Plate', 'Insect Plate', 'Iron Plate', 'Meadow Plate', 'Mind Plate',
                                'Sky Plate', 'Splash Plate', 'Spooky Plate', 'Stone Plate', 'Toxic Plate', 'Zap Plate', 'Leftovers',
-                               'Black Sludge', 'Custap Berry', 'Leichi Berry', 'Salac Berry', 'Starf Berry',
+                               'Black Sludge', 'Custap Berry', 'Liechi Berry', 'Salac Berry', 'Starf Berry',
                                'Sitrus Berry', 'Apicot Berry', 'Petaya Berry', 'Jaboca Berry',
-                               'Rowap Berry', 'Big Nugget', 'Black Glasses', 'Charcoal', 'Mystic Water', 'Silk Scarf', 'Magnet',
+                               'Rowap Berry', 'Black Glasses', 'Charcoal', 'Mystic Water', 'Silk Scarf', 'Magnet',
                                'Miracle Seed', 'Never-Melt Ice', 'Sharp Beak', 'Soft Sand', 'Spell Tag', 'Twisted Spoon',
                                'Poison Barb', 'Hard Stone', 'Dragon Fang', 'Silver Powder', 'Shell Bell', 'Lum Berry', 'Chesto Berry', 'Black Belt',
                                'Metal Coat', 'Ganlon Berry', 'Apicot Berry']

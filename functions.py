@@ -5,7 +5,7 @@ import ZODB, ZODB.FileStorage
 import pprint
 import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__))))
-import pokemon_ddl
+
 
 def getPokemonTeam(num: int, root = None) -> Tuple[list, list]:
     if not root:

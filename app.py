@@ -12,6 +12,7 @@ import ZODB, ZODB.FileStorage
 import config
 import functions
 import pokemon_ddl
+import pk4_export
 import pokemon_dml
 import version_control
 
@@ -110,9 +111,14 @@ class PokemonGeneratorApp(QMainWindow):
 
         left_panel_layout = QVBoxLayout()
         left_panel_layout.addWidget(self.tabs)
-        self.copy_button = QPushButton("Copy")
+        self.copy_button = QPushButton("Copy to Clipboard")
         self.copy_button.clicked.connect(self.copy_to_clipboard)
-        left_panel_layout.addWidget(self.copy_button)
+        self.save_button = QPushButton("Save as *.pk4")
+        self.save_button.clicked.connect(self.save_as_pk4)
+        button_row = QHBoxLayout()
+        button_row.addWidget(self.copy_button, 1)  # equal stretch = each button takes half the width
+        button_row.addWidget(self.save_button, 1)
+        left_panel_layout.addLayout(button_row)
 
         # Right side: Sprite and Info
         right_panel_layout = QVBoxLayout()
@@ -358,6 +364,7 @@ class PokemonGeneratorApp(QMainWindow):
         self.stat_labels["sp_def"].setText(str(pokemon.spdStat))
         self.stat_labels["speed"].setText(str(pokemon.speStat))
         self.copy_button.setEnabled(True)
+        self.save_button.setEnabled(True)
 
     def clear_display(self):
         self.sprite_label.clear()
@@ -375,6 +382,7 @@ class PokemonGeneratorApp(QMainWindow):
         for label in self.stat_labels.values():
             label.clear()
         self.copy_button.setEnabled(False)
+        self.save_button.setEnabled(False)
         self.current_pokemon_index = -1
 
     def copy_to_clipboard(self):
@@ -384,6 +392,14 @@ class PokemonGeneratorApp(QMainWindow):
             clipboard.setText(pokemon.toString())
             print(f"Copied {pokemon.name} data to clipboard.")
 
+    def save_as_pk4(self):
+        if 0 <= self.current_pokemon_index < len(self.team):
+            pokemon = self.team[self.current_pokemon_index]
+            try:
+                path = pk4_export.savePokemonAsPk4(pokemon)
+                print(f"Saved {pokemon.name} to {path}")
+            except Exception as e:
+                print(f"Could not save {pokemon.name} as .pk4: {e}")
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
