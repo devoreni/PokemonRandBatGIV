@@ -7324,7 +7324,7 @@ def runDML():
                 # Ground
                 'Sandslash': 2.0, 'Dugtrio': 1.5, 'Marowak': 2.0, 'Quagsire': 2.0, 'Donphan': 2.0, 'Swampert': 2.0,
                 'Whiscash': 1.5,
-                'Claydol': 2.0, 'Groudon': 0.4, 'Torterra': 2.0,
+                'Claydol': 2.0, 'Groudon': 0.75, 'Torterra': 2.0,
                 'Wormadam-Sandy': 0.2,
                 'Gastrodon': 1.0, 'Gastrodon-East': 1.0,  # Set value 2 -> 1 each
                 'Garchomp': 2.1, 'Hippowdon': 2.2, 'Gliscor': 2.0, 'Arceus-Ground': 0.02,
@@ -7373,7 +7373,7 @@ def runDML():
                 'Azumarill': 2.0, 'Politoed': 1.2, 'Qwilfish': 1.1, 'Octillery': 1.3, 'Suicune': 1.5, 'Wailord': 2.0,
                 'Milotic': 2.0,
                 'Huntail': 0.8, 'Gorebyss': 0.8,
-                'Luvdisc': 0.15, 'Kyogre': 0.45, 'Floatzel': 2.0, 'Lumineon': 1.0, 'Phione': 1.3, 'Manaphy': 0.8,
+                'Luvdisc': 0.15, 'Kyogre': 0.75, 'Floatzel': 2.0, 'Lumineon': 1.0, 'Phione': 1.3, 'Manaphy': 0.8,
                 'Arceus-Water': 0.02,
             }
         pokemon_to_types_map = {
